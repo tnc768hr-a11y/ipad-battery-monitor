@@ -135,6 +135,18 @@ def iso(t):
 
 
 def classify(username: str, name: str):
+    # 1. 優先比對你們學校的 ipad01 ~ ipad60（或 ipad1 ~ ipad60）命名規則
+    raw_name = (name or username or "").strip().upper()
+    m_ipad = re.match(r"^IPAD0*(\d+)$", raw_name)
+    if m_ipad:
+        num = int(m_ipad.group(1))
+        if 1 <= num <= 30:
+            return "CART1", "1車", "student", num
+        elif 31 <= num <= 60:
+            # 格號顯示 31~60；若希望第二車格號從 1~30 開始顯示，把下面的 num 改成 num - 30 即可
+            return "CART2", "2車", "student", num
+
+    # 2. 保留原本的比對邏輯（若有其他平板或老師機使用前綴命名）
     key = (username or name or "").upper()
     for prefix, label, kind in CARTS:
         if re.search(rf"(^|[-_]){prefix}[-_]", key) or key.startswith(prefix + "-"):
