@@ -135,9 +135,9 @@ def iso(t):
 
 
 def classify(username: str, name: str):
-    # 1. 只要裝置名稱或使用者名稱裡包含 ipad001 ~ ipad060 就抓出來
+    # 1. 支援 "iPad 001"、"ipad001"、"iPad-001" 等各種空格或符號寫法
     for raw in (name, username):
-        m_ipad = re.search(r"IPAD0*(\d+)", (raw or "").upper())
+        m_ipad = re.search(r"IPAD[\s\-_]*0*(\d+)", (raw or "").upper())
         if m_ipad:
             num = int(m_ipad.group(1))
             if 1 <= num <= 30:
