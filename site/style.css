@@ -109,25 +109,28 @@ main { padding: clamp(16px, 2vw, 28px) 0 40px; display: grid; gap: clamp(16px, 2
 .cart-head h3 { font-size: var(--fs-lg); }
 .cart-head .sum { font-size: var(--fs-md); color: var(--muted); }
 .cart-head .sum b { color: var(--crit); }
-.slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 10px; }
+
+
+/* 每台充電車固定橫排 5 台（共 6 排整齊排列） */
+.slots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
 .slot {
   position: relative; border-radius: 12px; border: 1.5px solid color-mix(in srgb, var(--c) 45%, #fff);
-  height: 84px; padding: 6px 4px; background: #fff; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 4px; line-height: 1.1;
+  height: 82px; padding: 6px 4px; background: #fff; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 5px; line-height: 1.1;
 }
-.slot .n { position: relative; font-size: 15px; font-weight: 800; color: var(--muted); }
+.slot .n { position: relative; font-size: 16px; font-weight: 800; color: var(--muted); }
 
-/* 適中尺寸的充電車電池圖示（內含電量＋最後連線時間） */
+/* 恢復為原本的 .batt 圖示尺寸（68px × 34px），內含電量＋最後連線時間 */
 .slot .slot-batt {
-  --w: 70px; width: var(--w); height: 38px;
-  border-width: 2px; border-radius: 7px;
+  --w: 68px; width: var(--w); height: 34px;
+  border-width: 2.5px; border-radius: 8px;
 }
-.slot .slot-batt::after { right: -6px; top: 11px; width: 4px; height: 12px; border-radius: 0 2px 2px 0; }
+.slot .slot-batt::after { right: -7px; top: 9px; width: 5px; height: 11px; border-radius: 0 3px 3px 0; }
 .slot .slot-batt .batt-info {
   position: relative; z-index: 1; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: 1px;
 }
-.slot .slot-batt .pct { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.05; }
+.slot .slot-batt .pct { font-size: 14px; font-weight: 800; color: var(--ink); line-height: 1.05; }
 .slot .slot-batt .time { font-size: 10px; font-weight: 600; color: var(--muted); line-height: 1; white-space: nowrap; }
 
 .slot.stale { background: repeating-linear-gradient(45deg, #eef0f1 0 6px, #f8f9f9 6px 12px); border-color: #cfd4d8; }
