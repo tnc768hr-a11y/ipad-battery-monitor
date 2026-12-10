@@ -153,10 +153,16 @@
           const isStale = d.flags.includes('stale');
           const isFlag = !isStale && d.flags.some((f) => PROBLEM.includes(f));
           const battVal = d.battery ?? '?';
+          const timeText = d.reportedAt ? ago(d.reportedAt) : '無紀錄';
           return `<button class="slot ${isStale ? 'stale' : ''} ${isFlag ? 'flag' : ''}"
-            style="--c:${color(d)};--p:${d.battery ?? 0};--o:${d.flags.includes('night') || d.flags.includes('persist') ? 'var(--night)' : color(d)}" data-id="${d.id}" type="button" title="${esc(d.name)}：${battVal}%（${ago(d.reportedAt)}回報）">
+            style="--c:${color(d)};--p:${d.battery ?? 0};--o:${d.flags.includes('night') || d.flags.includes('persist') ? 'var(--night)' : color(d)}" data-id="${d.id}" type="button" title="${esc(d.name)}：${battVal}%（${timeText}回報）">
             <span class="n">${slotNo(d)}</span>
-            <div class="batt slot-batt"><span>${battVal}${d.battery != null ? '%' : ''}</span></div>
+            <div class="batt slot-batt">
+              <div class="batt-info">
+                <span class="pct">${battVal}${d.battery != null ? '%' : ''}</span>
+                <small class="time">${esc(timeText)}</small>
+              </div>
+            </div>
           </button>`;
         }).join('')}</div></div>`;
     }).join('');
