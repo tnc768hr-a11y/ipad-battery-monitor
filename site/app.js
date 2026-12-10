@@ -149,9 +149,16 @@
       const stale = list.filter((d) => d.flags.includes('stale')).length;
       return `<div class="cart"><div class="cart-head"><h3>${esc(k)}</h3>
         <span class="sum">${list.length} 台${bad ? `・<b>${bad} 台要注意</b>` : '・正常'}${stale ? `・${stale} 台沒回報` : ''}</span></div>
-        <div class="slots">${list.map((d) => `<button class="slot ${d.flags.includes('stale') ? 'stale' : ''} ${!d.flags.includes('stale') && d.flags.some((f) => PROBLEM.includes(f)) ? 'flag' : ''}"
-          style="--c:${color(d)};--p:${d.battery ?? 0};--o:${d.flags.includes('night') || d.flags.includes('persist') ? 'var(--night)' : color(d)}" data-id="${d.id}" type="button" title="${esc(d.name)}：${d.battery ?? '?'}%（${ago(d.reportedAt)}回報）">
-          <span class="n">${slotNo(d)}</span><span class="v">${d.battery ?? '?'}</span></button>`).join('')}</div></div>`;
+        <div class="slots">${list.map((d) => {
+          const isStale = d.flags.includes('stale');
+          const isFlag = !isStale && d.flags.some((f) => PROBLEM.includes(f));
+          const battVal = d.battery ?? '?';
+          return `<button class="slot ${isStale ? 'stale' : ''} ${isFlag ? 'flag' : ''}"
+            style="--c:${color(d)};--p:${d.battery ?? 0};--o:${d.flags.includes('night') || d.flags.includes('persist') ? 'var(--night)' : color(d)}" data-id="${d.id}" type="button" title="${esc(d.name)}：${battVal}%（${ago(d.reportedAt)}回報）">
+            <span class="n">${slotNo(d)}</span>
+            <div class="batt slot-batt"><span>${battVal}${d.battery != null ? '%' : ''}</span></div>
+          </button>`;
+        }).join('')}</div></div>`;
     }).join('');
   }
 
