@@ -102,36 +102,35 @@ main { padding: clamp(16px, 2vw, 28px) 0 40px; display: grid; gap: clamp(16px, 2
 .c-ok { background: var(--ok); } .c-low { background: var(--low); } .c-crit { background: var(--crit); }
 .c-stale { background: repeating-linear-gradient(45deg, #c9ced3 0 4px, #e7e9eb 4px 8px); }
 
-/* 充電車：確保車框夠寬，能完整容納一排 5 個 112px 的格子 */
-.carts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 628px), 1fr)); gap: 18px; }
+/* 充電車：放大車框、格子、電池圖示與內部字體（電腦螢幕一排 5 台緊湊排列） */
+.carts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 710px), 1fr)); gap: 18px; }
 .cart { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: #fcfbf8; }
-.cart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-.cart-head h3 { font-size: var(--fs-lg); }
-.cart-head .sum { font-size: var(--fs-md); color: var(--muted); }
+.cart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+.cart-head h3 { font-size: clamp(26px, 1.4rem + 0.6vw, 34px); font-weight: 800; }
+.cart-head .sum { font-size: clamp(20px, 1.15rem + 0.3vw, 24px); color: var(--muted); font-weight: 600; }
 .cart-head .sum b { color: var(--crit); }
 
-
-/* 固定一排 5 台，單格寬度 112px × 高度 102px */
-.slots { display: grid; grid-template-columns: repeat(5, 112px); justify-content: center; gap: 8px; }
+/* 固定一排 5 台，左右間隔維持 8px 緊湊排列 */
+.slots { display: grid; grid-template-columns: repeat(5, 128px); justify-content: center; gap: 8px; }
 .slot {
-  position: relative; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--c) 45%, #fff);
-  width: 112px; height: 102px; padding: 8px 6px; background: #fff; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 6px; line-height: 1.1;
+  position: relative; border-radius: 14px; border: 2px solid color-mix(in srgb, var(--c) 45%, #fff);
+  width: 128px; height: 118px; padding: 8px 6px; background: #fff; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 7px; line-height: 1.1;
 }
-.slot .n { position: relative; font-size: 16px; font-weight: 800; color: var(--muted); }
+.slot .n { position: relative; font-size: 19px; font-weight: 800; color: var(--ink); }
 
-/* 電池圖示：86px × 48px，內部電量 15px、連線時間 10px */
+/* 放大版電池圖示：100px × 56px，內部電量 19px、連線時間 13px */
 .slot .slot-batt {
-  --w: 86px; width: var(--w); height: 48px;
-  border-width: 2.5px; border-radius: 9px;
+  --w: 100px; width: var(--w); height: 56px;
+  border-width: 3px; border-radius: 10px;
 }
-.slot .slot-batt::after { right: -7px; top: 14px; width: 5px; height: 15px; border-radius: 0 3px 3px 0; }
+.slot .slot-batt::after { right: -8px; top: 16px; width: 6px; height: 18px; border-radius: 0 3px 3px 0; }
 .slot .slot-batt .batt-info {
   position: relative; z-index: 1; display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 2px;
+  align-items: center; justify-content: center; gap: 3px;
 }
-.slot .slot-batt .pct { font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.05; }
-.slot .slot-batt .time { font-size: 10px; font-weight: 600; color: var(--muted); line-height: 1; white-space: nowrap; }
+.slot .slot-batt .pct { font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.05; }
+.slot .slot-batt .time { font-size: 13px; font-weight: 700; color: var(--muted); line-height: 1; white-space: nowrap; }
 
 .slot.stale { background: repeating-linear-gradient(45deg, #eef0f1 0 6px, #f8f9f9 6px 12px); border-color: #cfd4d8; }
 .slot.stale .slot-batt { --c: #8e969c; background: #fff; }
@@ -139,6 +138,7 @@ main { padding: clamp(16px, 2vw, 28px) 0 40px; display: grid; gap: clamp(16px, 2
 .slot.stale .slot-batt .pct { color: #7b8389; }
 .slot.flag { outline: 3px solid var(--o, var(--c)); outline-offset: -1px; }
 .slot:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
+
 
 
 
