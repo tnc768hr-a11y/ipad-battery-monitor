@@ -103,15 +103,16 @@ main { padding: clamp(16px, 2vw, 28px) 0 40px; display: grid; gap: clamp(16px, 2
 .c-stale { background: repeating-linear-gradient(45deg, #c9ced3 0 4px, #e7e9eb 4px 8px); }
 
 /* 充電車：確保車框夠寬，能完整容納一排 5 個 112px 的格子 */
-.carts { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 640px), 1fr)); gap: 18px; }
+.carts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 628px), 1fr)); gap: 18px; }
 .cart { border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: #fcfbf8; }
 .cart-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
 .cart-head h3 { font-size: var(--fs-lg); }
 .cart-head .sum { font-size: var(--fs-md); color: var(--muted); }
 .cart-head .sum b { color: var(--crit); }
 
+
 /* 固定一排 5 台，單格寬度 112px × 高度 102px */
-.slots { display: grid; grid-template-columns: repeat(5, 112px); justify-content: space-between; gap: 10px; }
+.slots { display: grid; grid-template-columns: repeat(5, 112px); justify-content: center; gap: 8px; }
 .slot {
   position: relative; border-radius: 14px; border: 1.5px solid color-mix(in srgb, var(--c) 45%, #fff);
   width: 112px; height: 102px; padding: 8px 6px; background: #fff; display: flex; flex-direction: column;
